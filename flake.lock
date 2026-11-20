@@ -771,16 +771,15 @@
     "plugin-codeboomer": {
       "flake": false,
       "locked": {
-        "lastModified": 1794955373,
+        "lastModified": 1794955919,
         "narHash": "sha256-zkJ9++0GCP+7PaAUdDdbjWAD2cYptwMvzz4getuqhwQ=",
         "owner": "vhsconnect",
         "repo": "codeboomer.nvim",
-        "rev": "9c18d8ac059f08bb3b5d70a50870c5a0d8cd0640",
+        "rev": "f7cbab4f88aeb83a447295b9d354f6e94955da2b",
         "type": "github"
       },
       "original": {
         "owner": "vhsconnect",
-        "ref": "rc-2-1",
         "repo": "codeboomer.nvim",
         "type": "github"
       }
@@ -798,22 +797,6 @@
       "original": {
         "owner": "exafunction",
         "repo": "codeium.vim",
-        "type": "github"
-      }
-    },
-    "plugin-copilot-chat-nvim": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1788071145,
-        "narHash": "sha256-QNrrXpvXS0vDI87nriVZlHkrLSkdcak3h2O54elj81c=",
-        "owner": "CopilotC-Nvim",
-        "repo": "CopilotChat.nvim",
-        "rev": "004ced055d8db59561cfcddc5f141ccd8d5a033b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "CopilotC-Nvim",
-        "repo": "CopilotChat.nvim",
         "type": "github"
       }
     },
@@ -1853,7 +1836,6 @@
         "plugin-cmp-vsnip": "plugin-cmp-vsnip",
         "plugin-codeboomer": "plugin-codeboomer",
         "plugin-codeium": "plugin-codeium",
-        "plugin-copilot-chat-nvim": "plugin-copilot-chat-nvim",
         "plugin-copilot-vim": "plugin-copilot-vim",
         "plugin-crates-nvim": "plugin-crates-nvim",
         "plugin-diffview": "plugin-diffview",

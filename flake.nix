@@ -154,9 +154,6 @@
     plugin-copilot-vim.url = "github:github/copilot.vim";
     plugin-copilot-vim.flake = false;
 
-    plugin-copilot-chat-nvim.url = "github:CopilotC-Nvim/CopilotChat.nvim";
-    plugin-copilot-chat-nvim.flake = false;
-
     # Commenting
     plugin-kommentary.url = "github:b3nj5m1n/kommentary";
     plugin-kommentary.flake = false;

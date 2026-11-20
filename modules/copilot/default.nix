@@ -21,13 +21,11 @@ in
   config = mkIf cfg.enable {
     vim.startPlugins = [
       "copilot-vim"
-      "copilot-chat-nvim"
     ];
     vim.luaConfigRC.copilot =
       nvim.dag.entryAnywhere # lua
         ''
           vim.g.copilot_enabled = false
-          require("CopilotChat").setup{}
 
           vim.keymap.set('i', '<C-k>', 'copilot#Accept("\\<CR>")', {
             expr = true,
