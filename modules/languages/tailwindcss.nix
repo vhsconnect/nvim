@@ -19,14 +19,7 @@ let
           vim.lsp.config('tailwindcss', {
             cmd = {"${nvim.languages.commandOptToCmd cfg.lsp.package "tailwindcss-language-server"}", "--stdio"},
             filetypes = {
-              "aspnetcorerazor", "astro", "astro-markdown", "blade", "clojure",
-              "django-html", "htmldjango", "edge", "eelixir", "elixir", "ejs",
-              "erb", "eruby", "gohtml", "gohtmltmpl", "haml", "handlebars", "hbs",
-              "html", "html-eex", "heex", "jade", "leaf", "liquid", "markdown",
-              "mdx", "mustache", "njk", "nunjucks", "php", "razor", "slim",
-              "twig", "css", "less", "sass", "scss", "stylus", "sugarss",
-              "javascript", "javascriptreact", "typescript", "typescriptreact",
-              "vue", "svelte",
+              ${concatStringsSep ", " (map (ft: ''"${ft}"'') cfg.lsp.filetypes)},
             },
             root_markers = { "tailwind.config.js", "tailwind.config.cjs", "tailwind.config.mjs", "tailwind.config.ts", "postcss.config.js", "postcss.config.cjs", "postcss.config.mjs", "postcss.config.ts", ".git" },
           })
@@ -62,6 +55,31 @@ in
       package = nvim.options.mkCommandOption pkgs {
         description = "TailwindCSS LSP server";
         inherit (servers.${cfg.lsp.server}) package;
+      };
+      filetypes = mkOption {
+        description = ''
+          Filetypes the TailwindCSS LSP attaches to. Upstream lspconfig
+          defaults include dozens of template languages (clojure, elixir,
+          php, ruby templates, markdown, ...) which spawn a heavyweight
+          node server on every matching buffer. Default here is web-only.
+        '';
+        type = with types; listOf str;
+        default = [
+          "html"
+          "css"
+          "less"
+          "sass"
+          "scss"
+          "stylus"
+          "sugarss"
+          "javascript"
+          "javascriptreact"
+          "typescript"
+          "typescriptreact"
+          "vue"
+          "svelte"
+          "astro"
+        ];
       };
     };
 

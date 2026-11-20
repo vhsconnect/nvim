@@ -582,8 +582,7 @@
               rust.format.enable = true;
               css.enable = true;
               css.lsp.enable = true;
-              tailwindcss.enable = true;
-              tailwindcss.lsp.enable = true;
+              tailwindcss.enable = false;
               haskell = {
                 enable = false;
                 lsp.enable = true;
@@ -614,7 +613,7 @@
             };
             avante.enable = false;
             avante.openrouterDefaultModel = "deepseek/deepseek-v3.2";
-            copilot.enable = true;
+            copilot.enable = false;
             noice.enable = true;
             nfnl.enable = true;
             snippets.luasnip.enable = true;
