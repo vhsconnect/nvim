@@ -78,6 +78,18 @@ in
         default = { };
       };
 
+      devPlugins = mkOption {
+        description = ''
+          Local plugin development: attrset of plugin name -> absolute path to a
+          live checkout. Any plugin referenced by this name in
+          `vim.startPlugins`/`vim.optPlugins` is NOT built from its flake input;
+          instead it becomes an out-of-store symlink pointing at the given
+          directory, so edits are picked up on :restart without rebuilding.
+        '';
+        type = with types; attrsOf path;
+        default = { };
+      };
+
       package = mkOption {
         description = "Neovim to use for neovim-flake";
         type = types.package;
@@ -132,6 +144,15 @@ in
           patches = [ ./patches/codeium.patch ];
         };
 
+      # Out-of-store symlink plugin: $out is a symlink into $HOME, like
+      # home-manager's outOfStoreSymlink, so the live checkout is loaded
+      # directly on the runtimepath without any rebuild.
+      buildDevPlug =
+        name: dir:
+        pkgs.runCommand name { } ''
+          ln -s ${toString dir} $out
+        '';
+
       # User provided grammars & override the bundled grammars with nvim-treesitter compatible ones
       # Override rather than overriding `treesitter-parsers` and rebuilding neovim-unwrapped
       # https://github.com/NixOS/nixpkgs/pull/227159
@@ -142,7 +163,9 @@ in
         (
           if isString plug then
             (
-              if (plug == "nvim-treesitter") then
+              if (cfgBuild.devPlugins ? ${plug}) then
+                buildDevPlug plug cfgBuild.devPlugins.${plug}
+              else if (plug == "nvim-treesitter") then
                 treeSitterPlug
               else if (plug == "codeium") then
                 buildPlugCodeium "codeium"
@@ -213,7 +236,12 @@ in
                   }:
                   import ../../modules {
                     modules = currentModules ++ modules;
-                    extraSpecialArgs = config._module.specialArgs // extraSpecialArgs;
+                    # `config._module.specialArgs` carries a stale
+                    # `currentModules` from the previous evaluation, which
+                    # would clobber the fresh one computed from `modules`
+                    # above and make chained extends drop middle modules.
+                    extraSpecialArgs =
+                      removeAttrs (config._module.specialArgs // extraSpecialArgs) [ "currentModules" ];
                     inherit pkgs lib;
                   };
               };

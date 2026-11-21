@@ -696,7 +696,9 @@
 
         pkgs = nixpkgs.legacyPackages.${system}.appendOverlays [ ];
 
-        neovim = (import ./neovim.nix) { inherit inputs; };
+        devPlugins.codeboomer = /home/vhs/Repos/codeboomer.nvim;
+
+        neovim = (import ./neovim.nix) { inherit inputs devPlugins; };
 
         base = neovim.lib.neovimConfiguration {
           inherit pkgs;
@@ -742,6 +744,9 @@
       in
       rec {
         packages.neovim = extended;
+        packages.neovim-dev = extended.extendConfiguration {
+          modules = [ { build.devPlugins = devPlugins; } ];
+        };
         devShells.default = pkgs.mkShell {
           buildInputs = [ packages.neovim ];
           shellHook = "";

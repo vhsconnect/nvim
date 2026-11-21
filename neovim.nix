@@ -1,4 +1,8 @@
-{ inputs, ... }:
+{
+  inputs,
+  devPlugins ? { },
+  ...
+}:
 let
   flake-utils = inputs.flake-utils;
   nixpkgs = inputs.nixpkgs;
@@ -131,6 +135,10 @@ in
         }
       ];
     };
+
+    neovimDevPkg = nixPkg.extendConfiguration {
+      modules = [ { build.devPlugins = devPlugins; } ];
+    };
   in
   {
     apps.default = {
@@ -144,6 +152,7 @@ in
       default = nixPkg;
       nix = nixPkg;
       develop = devPkg;
+      dev = neovimDevPkg;
     };
   }
 ))
