@@ -28,8 +28,11 @@ let
             ''
           }
             end,
+            -- Run the dll through the `dotnet` on PATH: the apphost is linked against
+            -- this flake's glibc, which clashes with newer SDKs from project devShells.
             cmd = {
-              "${nvim.languages.commandOptToCmd cfg.lsp.package "fsautocomplete"}",
+              "dotnet",
+              "${dirOf (nvim.languages.commandOptToCmd cfg.lsp.package "fsautocomplete")}/../lib/fsautocomplete/fsautocomplete.dll",
               "--adaptive-lsp-server-enabled",
             },
           })
