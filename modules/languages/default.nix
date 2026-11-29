@@ -20,6 +20,7 @@ in
     ./elixir.nix
     ./fish.nix
     ./fennel.nix
+    ./fsharp.nix
     ./gleam.nix
     ./go.nix
     ./haskell.nix

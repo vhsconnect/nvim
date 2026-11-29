@@ -559,6 +559,12 @@
                 format.enable = true;
                 treesitter.enable = true;
               };
+              fsharp = {
+                enable = true;
+                lsp.enable = true;
+                format.enable = true;
+                treesitter.enable = true;
+              };
               gleam = {
                 enable = true;
                 format.enable = true;
