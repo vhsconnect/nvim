@@ -27,6 +27,7 @@ in
     ./html.nix
     ./java.nix
     ./kotlin.nix
+    ./lfe.nix
     ./lua.nix
     ./markdown.nix
     ./nix.nix

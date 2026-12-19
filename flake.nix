@@ -570,6 +570,10 @@
                 format.enable = true;
                 treesitter.enable = true;
               };
+              lfe = {
+                enable = true;
+                format.enable = true;
+              };
               elixir = {
                 enable = true;
                 lsp.enable = true;
