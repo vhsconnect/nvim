@@ -771,11 +771,11 @@
     "plugin-codeboomer": {
       "flake": false,
       "locked": {
-        "lastModified": 1794955919,
-        "narHash": "sha256-zkJ9++0GCP+7PaAUdDdbjWAD2cYptwMvzz4getuqhwQ=",
+        "lastModified": 1797376496,
+        "narHash": "sha256-IhhgbGjnvaZkuq1yU29oUyzD8OrFIX88Ggsc8eUXuvA=",
         "owner": "vhsconnect",
         "repo": "codeboomer.nvim",
-        "rev": "f7cbab4f88aeb83a447295b9d354f6e94955da2b",
+        "rev": "e4e1e68dd41b90674b8055fe4305b54b2ebe2125",
         "type": "github"
       },
       "original": {

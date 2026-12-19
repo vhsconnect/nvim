@@ -74,12 +74,15 @@ M.undo = function(win)
 	apply(win, list, snapshot.items, snapshot.idx, snapshot.cursor)
 end
 
-M.history = function(win, direction)
-	local list = list_for(win)
-	local ok, err = pcall(vim.cmd, list[direction])
+local function run_quiet(cmd)
+	local ok, err = pcall(vim.cmd, cmd)
 	if not ok then
 		vim.notify(err:gsub("^.-:%s*E%d+: ", ""), vim.log.levels.INFO)
 	end
+end
+
+M.history = function(win, direction)
+	run_quiet(list_for(win)[direction])
 end
 
 M.filter = function(win, bang)
@@ -139,6 +142,12 @@ M.setup = function()
 		end,
 	})
 	vim.keymap.set("n", "<leader>qq", M.toggle, { desc = "Quickfix: toggle" })
+	vim.keymap.set("n", "=j", function()
+		run_quiet("cnfile")
+	end, { desc = "Quickfix: next file" })
+	vim.keymap.set("n", "=k", function()
+		run_quiet("cpfile")
+	end, { desc = "Quickfix: previous file" })
 end
 
 return M

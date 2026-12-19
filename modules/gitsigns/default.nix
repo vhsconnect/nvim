@@ -59,6 +59,14 @@ in
                     gs.nav_hunk('prev')
                 end)
 
+                map('n', '=l', function()
+                    gs.nav_hunk('next')
+                end, { desc = 'gitsigns: next hunk' })
+
+                map('n', '=h', function()
+                    gs.nav_hunk('prev')
+                end, { desc = 'gitsigns: previous hunk' })
+
                 -- actions
                 map('n', '<leader>hs', gs.stage_hunk)
                 map('v', '<leader>hs', function() gs.stage_hunk {vim.fn.line('.'), vim.fn.line('v')} end)

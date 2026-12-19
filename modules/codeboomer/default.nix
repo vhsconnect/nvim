@@ -26,6 +26,7 @@ in
         require("codeboomer").setup({
           debug = false,
           keybindings = {
+            input_submit='<C-s>',
             send_prompt = "<leader>cs",
             send_last_prompt = "<leader>cl",
             send_selection = "<leader>cr",
